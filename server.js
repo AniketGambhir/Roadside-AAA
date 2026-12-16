@@ -3,7 +3,8 @@ const express=require("express"),bcrypt=require("bcryptjs"),jwt=require("jsonweb
 const app=express();app.use(express.json({limit:"1mb"}));app.use(express.static(path.join(__dirname,"public")));
 const DB_URL=process.env.DATABASE_URL||process.env.NETLIFY_DB_URL;
 if(!DB_URL)throw new Error("DATABASE_URL is missing. Add your Neon PostgreSQL connection string in Netlify environment variables.");
-if(process.env.NODE_ENV==="production"&&!process.env.JWT_SECRET)throw new Error("JWT_SECRET must be set in Netlify environment variables.");\nconst SECRET=process.env.JWT_SECRET||crypto.randomBytes(32).toString("hex");
+if(process.env.NODE_ENV==="production"&&!process.env.JWT_SECRET)throw new Error("JWT_SECRET must be set in Netlify environment variables.");
+const SECRET=process.env.JWT_SECRET||crypto.randomBytes(32).toString("hex");
 const pool=new Pool({connectionString:DB_URL,ssl:process.env.NODE_ENV==="production"?{rejectUnauthorized:true}:false,max:2,idleTimeoutMillis:10000,connectionTimeoutMillis:10000,allowExitOnIdle:true});
 const q=(sql,params=[])=>pool.query(sql,params);
 async function init(){
