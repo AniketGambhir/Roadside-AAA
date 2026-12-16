@@ -6,7 +6,7 @@
   command = "npm install"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 [functions]
   node_bundler = "esbuild"
