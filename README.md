@@ -51,7 +51,7 @@ The browser calls the API using same-origin `/api/*` routes. Netlify rewrites th
 
 ## Local development
 
-1. Install Node.js 20.
+1. Install Node.js 24.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env`.
 4. Set `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_SETUP_KEY` in `.env`.
